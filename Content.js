@@ -66,9 +66,9 @@ const weatherMode = {
   3: "waterdrop",
   4: "waterdrop",
   5: "waterdrop",
-  6: "blank",
-  7: "blank",
-  8: "blank",
+  6: "waterdrop",
+  7: "waterdrop",
+  8: "waterdrop",
   9: "lightning",
   10: "lightning",
   11: "lightning",
@@ -91,14 +91,15 @@ const weatherMode = {
 const waterdropImages = [
   { range: [1, 3], file: "waterdrops.png" },
   { range: [4, 6], file: "waterdrops2.png" },
-  { range: [7, 7], file: "waterdrops3.png" }
+  { range: [7, 8], file: "waterdrops3.png" }
 ];
 
 const lightningBannerImages = [
-  { range: [10, 11], file: "lightning_banner.png" },
+  { range: [9, 11], file: "lightning_banner.png" },
   { range: [12, 15], file: "lightning_banner.png" },
   { range: [16, 20], file: "lightning_banner_2.png" }
 ];
+
 
 function getWeatherImage(index, type) {
   const map = type === "waterdrop" ? waterdropImages : lightningBannerImages;
@@ -216,22 +217,23 @@ function showWeather(mode, clickY = null, clickX = null) {
     zIndex: "9998"
   });
 
-  if (mode === "waterdrop") {
+if (mode === "waterdrop") {
     const cloudWidth = activeImage ? activeImage.offsetWidth : 120;
-    const cloudLeft = window.innerWidth - 20 - cloudWidth;
-    const verticalOffset = 80;
+    const cloudRect = activeImage ? activeImage.getBoundingClientRect() : { left: window.innerWidth - 120 - 20, top: 80 };
+    const cloudLeft = cloudRect.left;  // align with cloud's left
+    const verticalOffset = 80
 
     Object.assign(div.style, {
-      top: verticalOffset + "px",
-      left: cloudLeft + "px",
-      width: cloudWidth + "px",
-      height: "100vh",
-      backgroundImage: `url(${chrome.runtime.getURL(getWeatherImage(currentImageIndex, "waterdrop"))})`,
-      backgroundRepeat: "repeat",
-      backgroundSize: cloudWidth + "px auto",
-      animation: "rainScroll 5s linear infinite"
+        top: verticalOffset + "px",
+        left: cloudLeft + "px",
+        width: cloudWidth + "px",
+        height: "100vh",
+        backgroundImage: `url(${chrome.runtime.getURL(getWeatherImage(currentImageIndex, "waterdrop"))})`,
+        backgroundRepeat: "repeat",
+        backgroundSize: cloudWidth + "px auto",
+        animation: "rainScroll 5s linear infinite"
     });
-  }
+}
 
   if (mode === "lightning") {
     const flash = document.createElement("div");
@@ -266,8 +268,9 @@ function showWeather(mode, clickY = null, clickX = null) {
     }, 1200);
 
     const cloudWidth = activeImage ? activeImage.offsetWidth : 120;
-    const cloudLeft = window.innerWidth - 20 - cloudWidth;
-    const verticalOffset = 80;
+    const cloudRect = activeImage ? activeImage.getBoundingClientRect() : { left: window.innerWidth - 120 - 20, top: 80 };
+    const cloudLeft = cloudRect.left;  // align with cloud's left
+    const verticalOffset = 80
 
     Object.assign(div.style, {
       top: verticalOffset + "px",
